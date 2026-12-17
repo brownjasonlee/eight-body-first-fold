@@ -1,0 +1,302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.90in,right=.90in,top=.80in,bottom=.91in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{153146}
+\definecolor{teal}{HTML}{006B65}
+\definecolor{grayink}{HTML}{435F72}
+\definecolor{edge}{HTML}{B9CDCF}
+\definecolor{rust}{HTML}{AC3A1D}
+\hypersetup{colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={The first fold in twenty families of planar eight-body central configurations},pdfauthor={Computer-assisted research draft}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\linespread{1.082}\raggedbottom
+\makeatletter
+\def\ps@note{\def\@oddhead{}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{grayink}Research draft for independent review\hfill 16 December 2026\qquad \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\topic}[2]{\noindent{\sffamily\footnotesize\bfseries\color{teal}#1}\hfill{\sffamily\footnotesize\color{grayink}CELESTIAL MECHANICS\quad / \quad EIGHT MASSES}\par\vspace{4pt}{\color{edge}\hrule height 0.8pt}\vspace{8pt}
+{\noindent\LARGE\sffamily\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\fig}[1]{{\small\color{grayink}#1\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dm}{\delta_*}
+\newcommand{\emass}{e_*}
+\newcommand{\sstar}{s_*}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ket}[1]{\left|#1\right|}
+\newcommand{\one}{\iota}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\topic{01\quad / \quad MAIN RESULT}{The first fold in twenty families of\\planar eight-body central configurations}
+Eight point masses can rotate in a plane while holding every mutual distance fixed. We ask how much the masses can change before two such rotating shapes meet. Each mass may vary independently. We compare equilibria at different parameters, with all eight bodies remaining distinct.
+
+\lead{Computer-assisted theorem.} Minimize over continuous paths of central configurations starting from the union of the twenty listed equal-mass shapes, with every labeling allowed. A path costs the largest mass contrast $C(m)=\max_i m_i/\min_i m_i-1$ along it. The minimum cost of reaching a singularity is attained and satisfies
+\[
+\color{teal}\boxed{\,0.006209553249300094054 < \dm < 0.006209553249300094055\,}.
+\]
+Up to common scaling and relabeling, the unique critical mass pattern at this budget has three bodies of mass $1+\dm$ and five of mass $1$. The meeting of shapes 9 and 14 is an ordinary fold. Each of the three heavier bodies exceeds each lighter one by about \textbf{0.6209553\%}.
+
+\begin{center}\includegraphics[width=.966\linewidth]{shapes.pdf}\end{center}
+\fig{The circled slots receive the higher mass. The outer panels show the initial positions in a common frame, the middle panel the fold. The dashed line marks the reflection symmetry of shape 14. The outlines help compare positions. There are no rigid links.}
+
+\sub{Scope}
+We identify simultaneous relabeling of masses and positions, orthogonal maps including reflections, and the usual changes of origin and scale. Below the critical budget, 20 connected components meet the listed starts. At the threshold there are 19, because one pair joins. These are counts in the joint space of masses and positions.
+
+Shapes 9 and 14 are rows 9 and 14 of \file{fold/hints.json} in the companion archive, corresponding to rows 3 and 14 of the public coordinate file on page 10. Rows start at 1 and body slots at 0. The theorem requires no complete census. It covers only components meeting the listed starts.
+
+\newpage
+\topic{02\quad / \quad REDUCTION}{One coordinate captures the merger}
+Normalize the multiplier and gravitational constant to one. In the plane with the common center of mass at the origin, solve the sixteen scalar equations
+\[
+ F_i(x,m)=x_i-\sum_{j\ne i}m_j\,\frac{x_i-x_j}{\norm{x_i-x_j}^3}=0,\quad
+ i=0,\ldots,7.
+\]
+At a solution, singularity means $\operatorname{rank}D_xF<15$ at fixed masses. Rotation supplies the usual null direction. Summing with weights $m_i$ recovers the mass center. Multiplying masses by $k>0$ and positions by $k^{1/3}$ preserves the equations and regularity. Scale so the largest and smallest masses sum to two. A contrast budget $C$ then puts all masses in the cube
+\[
+ K_e=[1-e,1+e]^8,\qquad e=\frac{C}{2+C}.
+\]
+Write $\emass=\dm/(2+\dm)$ and $E=0.0031$. We verify the section on the whole of $K_E$.
+
+\lead{Slice.} Let $J$ rotate every point by a quarter-turn. From the fixed dyadic vectors $c_0,a_0$ in \file{section.py} take $n=Jc_0$ and $v=a_0-n(n^Ta_0)/(n^Tn)$. A basis $U$ spans $\{n,v\}^\perp$. Write $x=c_0+s v+Uq$. Here $c_0^T v=0$ by symmetry. Solve the fourteen transverse equations $U^TF=0$ and retain $g(s,m)=v^TF(x(s,m),m)$.
+
+\begin{center}\includegraphics[width=.926\linewidth]{section.pdf}\end{center}
+\fig{A zero represents a configuration. The equal-mass curve has three zeros, including two images of shape 9. At the critical mass vector the two rightmost zeros coincide. The curves are illustrations. The sign proof uses whole intervals.}
+
+\lead{Rank.} With $D_m$ the repeated mass diagonal, pair forces give $(Jx)^TD_m F=0$ identically. We check $n^TJx>14$ and $(Jx)^TD_m n>14$. The first fixes the rotation locally. The second forces the remaining residual parallel to $n$ to vanish at a zero of $g$. Differentiating the identity there removes the same redundant output. Since the transverse derivative is invertible, the additional kernel is one-dimensional exactly when $g_s=0$.
+
+\newpage
+\topic{03\quad / \quad THE CRITICAL POINT}{How a corner bounds every mass vector}
+The involution $P=(0\ 5)(1\ 6)(3\ 7)$ combines with reflection across the horizontal axis to fix $c_0$ and reverse $n,v$. The joined section satisfies $g(-s,Pm)=-g(s,m)$. Over all of $K_E$, the 56 cells on $[0,.28]$ verify
+\[
+\begin{array}{rlrl}
+g_s<-1/200 & (0\le s\le .06), & g_{ss}>1/40 & (.06\le s\le .17),\\
+g_s>1/200 & (.17\le s\le .28), & g(.28,m)>1/1000.&
+\end{array}
+\]
+There is a unique positive-side minimum at $t(m)\in(.06,.17)$, depending analytically on $m$. Write $f(m)=g(t(m),m)$. The negative-side maximum equals $-f(Pm)$.
+
+\sub{An exact zero from strict inequalities}
+Put $H=\{0,1,7\}$, $\sigma_i=1$ on $H$ and $-1$ elsewhere. For the all-ones vector $\iota$, let $m^+(e)=\one+e\sigma$. For $m=m^+(e)$ vary $e=d/(2+d)$ with $d$ in the bracket on page 1. The point $p=0.11765035518923213807$ gives the following outward tests.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Verified inequality\\ \midrule
+Lower endpoint & $g(p,m)<0$\\
+Upper endpoint & $g(p,m)-20g_s(p,m)^2>0$\\
+Whole bracket & $|g_s(p,m)|<10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The quadratic lower support from $g_{ss}>1/40$ implies $f(m)\ge g(p,m)-20g_s(p,m)^2$. Also $|t(m)-p|<40\cdot10^{-6}$, placing $t(m)$ in cell 23, $[.115,.120]$. On that entire cell, for all $m\in K_E$, every signed partial $\sigma_i g_{m_i}$ exceeds $.0164$. Thus the minimum strictly increases along the corner path in this bracket. Continuity gives a unique exact zero $\dm$ there.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Body slot $i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \midrule
+Sign $\sigma_i$ & $+$ & $+$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ \\
+Signed lower bound & .0490 & .1197 & .0542 & .0779 & .0219 & .0488 & .0164 & .0563\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{Cell 23 bounds rounded down. Slot 6 gives the smallest margin. The signs hold throughout the cell even when all eight masses vary together.}
+
+\sub{Why the threshold is sharp}
+Put $\sstar=t(m^+(\emass))$. At fixed $\sstar$ integrate those signed partials along the line from $m^+(\emass)$ to any $m\in K_{\emass}$. Every displacement points inward, so
+\[
+ f(m)\le g(\sstar,m)\le -0.0164\,\norm{m-m^+(\emass)}_1 .
+\]
+Reflected masses give the opposite bound on the maximum. The two corners differ. The monotone intervals and strict endpoint signs therefore give three simple zeros except at those two corners. At either corner one zero is simple and one is double. Nonzero curvature and nonzero mass derivative at the double zero give an ordinary fold.
+
+\newpage
+\topic{04\quad / \quad CONTINUATION}{Which solutions does the proof reach?}
+\sub{Gluing the transverse section}
+The closed cells have endpoints $i/200,(i+1)/200$ for $i=0,\ldots,55$. Each cell covers all of $K_E$. At each of 55 shared endpoints an independently contracted equal-mass solution is strictly inside both uniqueness regions. The set of masses on that face where the two solutions coincide is closed by continuity and open by local implicit uniqueness. The face is connected. Thus the pieces agree on the whole face and define the same local analytic solution across it.
+
+At $s=0$ the first cell also contains the reflected and relabeled equal-mass solution in its uniqueness region. The same reasoning glues the reflected section. The central root at equal masses is fixed by reflection and has $g=0$. After rotating body 0 to the horizontal axis it lies inside the radius $2^{-76}$ uniqueness box of shape 14. Reorder shape 9 by $(0,7,5,6,2,1,3,4)$ and rotate into the slice. Its verified coordinate $s\simeq .2063320155$ lies in cell 41. The negative outer root is the image of this root under reflection and $P$.
+
+\sub{Paths and connected components}
+Over the normalized mass space $\min m_i+\max m_i=2$ inside any $K_e$ with $e\le E$, take the full zero set on the section and the regular graphs for the other 18 starts. Include all their simultaneous permutations and orthogonal images. This union is compact. The scalar parameter runs over a compact interval with no endpoint roots, and the checks keep bodies separated.
+
+The union is also relatively open in the solution space. At a regular point use the implicit function theorem in the rotation slice. At a fold, transverse uniqueness still puts every sufficiently close solution on the section, which includes all its zeros. The union is saturated under the compact group, so it remains open and closed in the quotient. This captures every component meeting a listed start, even without any assumption about path connectedness.
+
+For $e\le\emass$ the ordered roots continue continuously, with the double root repeated at a corner. This follows by compactness and local uniqueness at the remaining simple root. Each graph connects radially to equality. The two outer graphs have the same image in the quotient. Different starts cannot meet at a regular endpoint, since a fixed matching would continue back to equality by uniqueness. Only 9 and 14 meet at the exceptional corner. The finitely many disjoint compact images, with the meeting pair joined, give the component counts on page 1.
+
+\lead{Symmetry.} A symmetry of the fold would preserve the radial mass path and hence the two nearby arms as a set. An exchange would identify 9 with 14 at equality. Fixing the 9 arm would preserve its limiting shape, whose permutation group is trivial. Noncollinearity excludes a remaining pointwise reflection.
+\newpage
+\topic{05\quad / \quad BEYOND THE FIRST FOLD}{How close to three against five?}
+The same calculation describes every singularity of the section in the slightly larger cube $K_E$. Let $\emass<e\le E$, $h=e-\emass$, and $m\in K_e$. Define the inward deficits from the high-low corner and their sum by
+\[
+ d_j=\sigma_j(m^+_j(e)-m_j)\ge0,\qquad D=\sum_jd_j .
+\]
+A positive-side fold is a zero of $f$. Every such zero satisfies
+\[
+ \color{teal}\boxed{\quad 3h<D<30h<0.000146 .\quad}
+\]
+Consequently there are exactly three masses above one and five below one in this cube at the fold. The negative side exchanges slots by $P$. The bound concerns the sum of the deviations from the corresponding corner.
+
+\sub{Localizing the stationary point}
+Write $a_j(s,m)=\sigma_jg_{m_j}(s,m)$. On cell 23, $a_j>.0164$ and $\sum a_j<.484$. Integrate at the fixed coordinate $\sstar$ along the segment from $m^+(\emass)$ to $m$, whose signed increments are $h-d_j$. Thus
+\[
+ f(m)\le g(\sstar,m)<.484h-.0164D.
+\]
+If $f(m)\ge0$, then $D<30h$ and $g(\sstar,m)<2.5\cdot10^{-6}$. On $[.105,.130]$ we check $g_{ss}>.14$ and $.01<a_j<.13$ with $\sum a_j>.44$. Since $.117<\sstar<.118$, a minimum outside that window would force a decrease from $\sstar$ of at least $.14(.012)^2/2$ by integrating curvature toward the minimum. This exceeds $2.5\cdot10^{-6}$, a contradiction.
+
+At a fold evaluate the same mass segment at $t=t(m)$. The function at $m^+(\emass)$ has nonnegative minimum, so $0\ge g(t,m)-g(t,m^+(\emass))>.44h-.13D$. This proves the lower bound on $D$.
+
+\sub{Every inward direction crosses once}
+At any zero on the increasing corner path the derivative of $f$ is $\sum a_j>.44$. Starting from the critical corner this implies $f(m^+(e))>0$ for $e>\emass$. Take any $\alpha_j\ge0$ with $\sum\alpha_j=1$ and set $d_j=D\alpha_j$. At $D=30h$, $f<0$. At every zero its derivative along this ray is $-\sum\alpha_j a_j<-.01$. There is exactly one crossing, depending analytically on direction by the implicit function theorem.
+
+Thus the labeled section has two disjoint fold surfaces, each parametrized by a seven-dimensional simplex of inward directions. Reflection and scaling can identify points. The description precedes those identifications.
+
+\newpage
+\topic{06\quad / \quad A RANDOM TEST}{Why independent random trials miss the fold}
+Draw eight raw target masses independently and uniformly on $[1-e,1+e]$. Interpolate linearly from the all-ones vector to that target. Let $p(e)$ be the probability that at least one listed start under some labeling reaches a singularity along the segment. At $e=E=.0031$ our bounds are
+\[
+ \color{teal}\boxed{\quad 6.0\cdot10^{-20}<p(.0031)<7.6\cdot10^{-20}.\quad}
+\]
+Each target counts once regardless of how many labelings work. For $e\le\emass$ the probability is zero, since the critical corners have volume zero. The law describes this sampling procedure alone.
+
+\lead{Which targets count?} For $\emass<e\le E$, at any positive-side crossing, the deviations from one have signs $\sigma_j$ by page 5. Along the segment the derivative of $f$ there is strictly positive, since $a_j>.01$. Consequently a crossing occurs exactly for targets with $f(m)\ge0$ in this labeling. A reflected crossing is covered by permuting the masses. Equality cases have measure zero.
+
+\sub{From a nonlinear boundary to volumes}
+At each fold, the segment comparisons on page 5 bound the weighted deficit from both sides. Let $\ell_j$ and $B$ bound $a_j$ below and $\sum a_j$ above at $\sstar$. Let $u_j$ and $A$ bound $a_j$ above and $\sum a_j$ below at $t(m)$. The bounds hold along the respective mass comparison segments. By the unique radial crossing,
+\[
+ \{d\ge0:u\cdot d\le Ah\}\ \subseteq\ \{f\ge0\}\ \subseteq\
+ \{d\ge0:\ell\cdot d\le Bh\}.
+\]
+For positive weights $b$, sort them in decreasing order separately in the groups of three and five. Let $T(b)$ be the product of all eight tail sums of these two lists. Among permutations within each group, opposite ordering of weights and deficits minimizes their dot product. In that chamber, pass from ordered deficits to successive increments. The determinant is one and the coefficients become the tail sums. A budget $Lh$ then gives chamber volume $(Lh)^8/(8!\,T(b))$.
+
+The corner neighborhoods for different high sets are disjoint, since $D<30h<e$ also holds for the outer bound. There are $\binom83 3!5!=8!$ chambers. Dividing by the cube volume gives
+\[
+ \frac{(Ah/(2e))^8}{T(u)}\le p(e)\le\frac{(Bh/(2e))^8}{T(\ell)}.
+\]
+As $h\downarrow0$, let $a^*=a(\sstar,m^+(\emass))$. The comparison segments and minimizing coordinates differ from their critical values by $O(h)$, by localization and smoothness. Sorting is Lipschitz. Hence $p(\emass+h)=h^8(\sum_j a_j^*/(2\emass))^8/T(a^*)+O(h^9)$.
+
+\newpage
+\topic{07\quad / \quad VERIFICATION METHOD}{Certifying the transverse graph}
+Each cell has center $(s_0,\mu)$ with $\mu=\one$ in the main proof. A point contraction gives the exact transverse solution $c$ inside a verified ball. At the center put $H=F_x$, $L=-F_m$. Project a guessed basis $V$ onto $\{n,v\}^\perp$. Invertibility of $V^THV$ verifies its rank. Freeze the rows
+\[
+ B=(V^THV)^{-1}V^T,\qquad w=v^T-v^THVB.
+\]
+On the transverse graph $wF=v^TF$ identically. For parameter deviations $p=(m-\mu,s-s_0)$ and a real 14-vector $y$ put
+\[
+ S_0=[BL,\,-BHv],\quad x=c+v(s-s_0)+V(S_0p+y).
+\]
+The fixed point of $y\mapsto y-BF$ solves $U^TF=0$. To check membership compute $y=(V^TV)^{-1}V^T(x-c)-S_0p$ using the exact slice constraints. Strict inclusion of the contact certifies the graph joins.
+
+\lead{Exact slice data.} Multiply $c_0,a_0$ by $2^{36}$ to get these integers. For slots $5,6,7$ copy slots $0,1,3$ respectively, reversing the sign of $c_y$ and $a_x$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Slot & $c_x$ & $c_y$ & $a_x$ & $a_y$\\ \midrule
+0 & -79990157335 & -96650863932 & -14842520281 & 8342182335\\
+1 & 44433705992 & -95165936268 & 5880298634 & -10863273456\\
+2 & 38790331396 & 0 & 0 & -39156359929\\
+3 & -42219443359 & 36523869195 & 2301699961 & -1812131025\\
+4 & 116761458009 & 0 & 0 & 47822804222\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Derivatives of the pair force}
+For $G(x)=x/\norm{x}^3$, the multilinear operator norm satisfies
+\[
+ \norm{D^kG(x)}\le (k+1)!/\norm{x}^{k+2}.
+\]
+Indeed, take $r=\norm{x}$, $u=x/r$, $b=Ju$. With $\Lambda_\theta(z)=u\cdot z+i\cos\theta\, b\cdot z$,
+\[
+ \frac{1}{\norm{x+z}}=\frac2\pi\int_0^{\pi/2}
+       \operatorname{Re}\frac{1}{r+\Lambda_\theta(z)}\,d\theta\qquad(\norm z<r).
+\]
+Substitute $\tan\theta$ to obtain the integral. Differentiate at zero. Each linear factor has modulus at most the norm of its argument. Pairing the negative gradient with a unit vector gives the stated inequality.
+
+\sub{Centering before taking absolute values}
+For each frozen row of $B$ or $w$ use its planar blocks $R_i$. Put $P=\norm{\mu_j R_i-\mu_i R_j}$ and $W=\norm{R_i}+\norm{R_j}$. Bound the edge displacement by $\rho$ using twelve evenly spaced directions modulo sign, dividing the greatest support by $\cos(\pi/24)$. Write $d=\norm{c_i-c_j}-\rho>0$ and let $\eta$ bound the mass deviations.
+
+The code sums signed center derivatives over all 28 pairs before taking absolute values. It keeps the full Hessian in the 23 variables $(p,y)$ and the third derivatives with two $s$ directions. The next page records the bounds for discarded terms.
+
+\newpage
+\topic{08\quad / \quad INTERVAL BOUNDS}{From the projected force to curvature}
+For a projected row the table gives per-edge remainders. Multiply each position direction by its corresponding relative displacement norm. The direct mass derivative bound applies to either incident mass in addition to the response through position.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Taylor order & Bound\\ \midrule
+Force & 2 & $4P\rho^3/d^5+3W\eta\rho^2/d^4$\\
+Position derivative & 1 & $12P\rho^2/d^5+6W\eta\rho/d^4$\\
+Direct mass derivative & 1 & $3W\rho^2/d^4$\\
+Position Hessian & 1 & $60P\rho^2/d^6+24W\eta\rho/d^5$\\
+Position Hessian & 0 & $24P\rho/d^5+6W\eta/d^4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taylor's theorem and the force lemma give each entry. In particular the first-order Hessian error uses $120/2$ from the fourth derivative and 24 for the mass times third derivative.
+
+\lead{Image and inverse.} For each row of $BF$ and $wF$ let $A$ denote its center Hessian, $z$ the vector of half-widths. The nonlinear image bound starts with $z^T|A|z/2$, and the derivative variation with $|A|z$, each augmented by the table. Check strict inclusion of the correction image and a nonnegative bound $M$ on $|I-(BF)_y|$ whose maximum row sum is below $1/8$ on the 56 primary cells. Thus
+\[
+ |((BF)_y)^{-1}|\le (I-M)^{-1}
+\]
+entrywise by the Neumann series. Applying this bound to $|(BF)_p|$ controls $|y_p|$ and hence the first derivatives of the scalar.
+
+\lead{Second derivative.} Let $u$ bound $|y_s|$ componentwise. Along $(1,y_s)$ in the $(s,y)$ variables, the center Hessian term differs from $A_{ss}$ by at most
+\[
+ 2|A_{sy}|u+u^T|A_{yy}|u.
+\]
+For the change of the pure $ss$ term, add the absolute center third derivatives dotted with $z$ and the order-one Hessian remainder times the squared edge speed $\ell_s^2$. The mixed and correction terms use the order-zero Hessian remainder times $2\ell_s b+b^2$, where $b$ sums the correction-column edge lengths weighted by $u$. Sum these edge errors.
+
+Apply the transverse inverse bound to the fourteen second directional derivatives to bound $|y_{ss}|$. The scalar bound finally includes $|(wF)_y|\,|y_{ss}|$. Although the correction derivative vanishes at the center, this last term matters away from it.
+\newpage
+\topic{09\quad / \quad OTHER CERTIFICATES}{The remaining families and the volume bounds}
+\sub{Twenty starting roots}
+For each seven-decimal hint fix body 0 on the positive horizontal axis. Newton iteration proposes a center. Delete the vertical equation of that body and use a midpoint inverse $B$ of the retained Jacobian. On a cube of radius $r$ require in every row
+\[
+ |(BF)_i|+r\sum_j |(I-BF_x)_{ij}|<r ,
+\]
+using the center for the first term and the full cube for the second. Torque recovers the omitted equation. The checker repeats the test at radii $2^{-76}$ and $2^{-135}$. Disjoint enclosures of $\sum_i\norm{x_i}^2$ separate the twenty normalized roots. Pair distances constrain possible symmetries. Every surviving permutation is aligned and strictly included in the same uniqueness box, testing both orientations.
+
+\sub{The other eighteen families}
+For a fixed rotation slice $n^Tx=0$ near each root take $V$ spanning its fifteen directions. Use the projected rows $R=V^T D_\mu$ at each mass center and $B=(RF_x V)^{-1}R$. The kernel of $B$ is spanned by $D_\mu^{-1}n$. A strictly positive $(Jx)^TD_mD_\mu^{-1}n$ recovers the full system from the projection. Positive transversality follows from the same position bounds with the mass ratio weights omitted.
+
+Use the image and first-derivative calculation on pages 7 and 8 with only eight mass variables and fifteen corrections. A positive vector $w$ with $Mw<w$ proves contraction in the corresponding weighted maximum norm. Split mass boxes and include their common center solution in the two children, propagating it to a containing leaf. The connected-face argument works by induction up the tree. All 26 leaves passed throughout $[1-1/320,1+1/320]^8$, covering $K_E$.
+
+\sub{Two smaller intervals for the volume calculation}
+At $e=E$, center two cells on the corner for the midpoint of the contrast bracket, with mass radii $.000147$. By $|h-d_j|\le\max(h,D)$ the required segments lie inside these cells. They join the original graph at a common point, hence on the full convex intersection. Both are centered at the pivot $p$ on page 3.
+
+The critical bracket check gives $|g_s(p)|<10^{-9}$ along its corner interval, hence $|\sstar-p|<4\cdot10^{-8}$. A cell of half-width $5\cdot10^{-8}$ supplies $\ell_j,B$ on page 6 and $|g_s(p,m)|<.00032$. The wider cell of half-width $.0015$ gives $g_{ss}>.24$, placing the moving minimum inside it. This supplies $u_j,A$. The two enclosing simplex probabilities evaluate to approximately $6.09601\cdot10^{-20}$ and $7.57427\cdot10^{-20}$.
+
+\newpage
+\topic{10\quad / \quad REVIEW}{How to test the result}
+\lead{Primary calculation.} The companion archive with source, inputs and verification logs is available on request. From its root run these commands with Python, NumPy and python-flint. Leave assertions enabled. Both checks run offline.
+
+{\small\ttfamily python -B optimum/certify.py\par
+python -B optimum/volume.py\par}
+The first checks the threshold and wider fold inequalities. It repeated successfully at 192-bit and 256-bit working precision. The second rechecks the pair and the two refined cells for the probability statement. The other eighteen families are supplied by the first command.
+
+\sub{Internal cross-checks}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.62\linewidth}r@{}}
+\toprule
+Calculation & Coverage\\ \midrule
+Primary positive section & 56 cells, 55 joins\\
+Power-series expansion with polarization & 483,840 coefficient pairs\\
+Other families, radial and transverse expansion & 206,310 Hessian entries\\
+Other families, independent bounds & 390 contraction rows\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two derivative audits use different algebraic formulas. They share the starting geometry and the Arb interval library. Floating-point approximations propose bases, guesses and subdivisions. The strict acceptance comparisons use enclosures. The proof relies on the stated mathematics, the code and its arithmetic dependencies. It has no formal proof-assistant verdict. The figures are sampled for exposition only.
+
+\sub{Related work}
+The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/37}{OpenRSI Physics Commons discussion} and its
+\href{https://github.com/radiatus-generis/physics-commons-problem-34/blob/main/submission/ccs.json}{coordinate file}
+provide the starting witnesses. \href{https://github.com/Neverbornex/eight-body-minimum-width}{Van Outryve's December 14, 2026 preprint} proposes a complete equal-mass census. \href{https://arxiv.org/abs/1812.07279}{Moczurad and Zgliczy\'nski} give rigorous planar lists through seven bodies.
+
+\href{https://arxiv.org/pdf/1501.07449\#page=23}{Kowalczyk's Theorem 4.1} proves bifurcations from two nested squares with four bodies in each mass group. \href{https://hexagonmath.org/pdf/2611.00378v2}{Tomar's preprint} studies a fold surface for four planar bodies. Here we minimize the peak contrast along independent mass paths from the twenty listed eight-body starts.
+
+\lead{Disclosure.} This is a computational research draft produced with OpenAI Codex. The arguments, programs and internal audits received AI assistance. Novelty and correctness require independent assessment before publication.
+\end{document}
